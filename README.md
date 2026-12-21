@@ -1,2 +1,2 @@
-# shalbay-stor-zen
-shalbay stor zen
+# shalbay-stor-farah
+shalbay stor farah
