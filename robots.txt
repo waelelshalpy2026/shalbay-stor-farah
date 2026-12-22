@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://waelelshalpy2025.github.io/shalbay-stor-farah/sitemap.xml
+Sitemap: https://waelelshalpy2026.github.io/shalbay-stor-farah/sitemap.xml
