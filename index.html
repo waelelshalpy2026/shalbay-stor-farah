@@ -41,7 +41,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 <div><img class="heroimg" src="hero.webp" alt="صور موبايلات حديثة في متجر شلبايه للموبايلات"><p class="note">صور توضيحية</p></div>
 </header>
 <section aria-label="فيديو واجهة متجر شلبايه">
-<h2>شلبايه جنب الاستاد</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start"><img class="heroimg" src="browser-download-20261223T221904.971036504Z-0-____________________________.jpg" alt="واجهة متجر شلبايه للموبايلات" loading="lazy"><video class="storevideo" controls playsinline preload="metadata" poster="browser-download-20261223T221904.971036504Z-0-____________________________.jpg" style="width:100%;border-radius:24px;display:block;background:#000" aria-label="فيديو واجهة متجر شلبايه للموبايلات"><source src="browser-download-20261223T222424.311117755Z-1-__________________________________.mp4" type="video/mp4"></video></div>
+<h2>شلبايه جنب الاستاد</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start"><img class="heroimg" src="browser-download-20261223T221904.971036504Z-0-____________________________.jpg" alt="واجهة متجر شلبايه للموبايلات" loading="lazy"><video class="storevideo" controls playsinline preload="metadata" poster="browser-download-20261223T221904.971036504Z-0-____________________________.jpg" style="width:100%;border-radius:24px;display:block;background:#000" aria-label="فيديو واجهة متجر شلبايه للموبايلات"><source src="browser-download-20261223T222424.311117755Z-1-__________________________________.mp4" type="video/mp4"></video><video id="vivix-reels" class="storevideo" autoplay muted loop playsinline preload="auto" style="width:100%;border-radius:24px;display:block;background:#000" aria-label="فيديو تعريفي بمتجر شلبايه للموبايلات"></video></div>
 
 
 </section>
@@ -95,6 +95,9 @@ document.getElementById('copy').onclick=async()=>{await navigator.clipboard.writ
 const products=[...document.querySelectorAll('.product')],psearch=document.getElementById('psearch'),pempty=document.createElement('p');pempty.className='note';pempty.textContent='لا توجد نتائج مطابقة لبحثك — جرّب اسمًا آخر أو تواصل معنا واتساب.';pempty.hidden=true;psearch.after(pempty);const pnorm=s=>(s||'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[آأإ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));let pfilter='all';function papply(){const q=pnorm(psearch.value).trim().split(/\s+/).filter(Boolean);let shown=0;products.forEach(c=>{const hay=pnorm((c.dataset.name||'')+' '+c.textContent);const ok=(pfilter==='all'||c.dataset.cat===pfilter)&&q.every(w=>hay.includes(w));c.style.display=ok?'':'none';if(ok)shown++});pempty.hidden=shown>0}document.querySelectorAll('.pchip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pchip').forEach(x=>x.classList.remove('active'));b.classList.add('active');pfilter=b.dataset.pfilter;papply()});psearch.oninput=papply;</script>
 <script>
 
+</script>
+<script>
+fetch('shalbayeh-vivix-reels.b64').then(function(r){return r.text()}).then(function(t){var bin=atob(t.trim());var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++){bytes[i]=bin.charCodeAt(i)}var v=document.getElementById('vivix-reels');v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));var p=v.play();if(p){p.catch(function(){})}}).catch(function(){});
 </script>
 </body>
 </html>
