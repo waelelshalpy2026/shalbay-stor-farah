@@ -89,6 +89,26 @@ section{scroll-margin-top:150px}
 .bottom{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 @media(max-width:760px){section{scroll-margin-top:170px}}
 </style>
+<style id="google-design-11">
+/* Google design skills 11 (2026-12-25): DESIGN.md tokens + atmospheric glass + modern CSS + a11y + responsive */
+:root{--g-bg:#08111f;--g-surface:rgba(17,28,51,.72);--g-surface-solid:#111c33;--g-text:#f8fafc;--g-muted:#dbe7f5;--g-gold:#f5c542;--g-teal:#2dd4bf;--g-radius:24px;--g-shadow:0 24px 60px rgba(0,0,0,.45)}
+html{scroll-behavior:smooth}body{background:radial-gradient(1000px 560px at 88% -8%,rgba(45,212,191,.20),transparent 60%),radial-gradient(820px 480px at 4% 6%,rgba(245,197,66,.16),transparent 55%),var(--g-bg);color:var(--g-text);text-wrap:pretty}
+.wrap{width:min(1180px,100%);padding-inline:clamp(14px,4vw,28px)}
+.hero{gap:clamp(18px,4vw,36px)}h1{font-size:clamp(38px,7vw,68px);letter-spacing:-.5px}.lead,.spec,.price-note,.pcount{color:var(--g-muted)}
+.card,.panel,.product,.trust li{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),var(--g-surface);border:1px solid rgba(245,197,66,.35);border-radius:var(--g-radius);box-shadow:var(--g-shadow);backdrop-filter:blur(14px) saturate(1.25)}
+@supports not (backdrop-filter:blur(1px)){.card,.panel,.product{background:var(--g-surface-solid)}}
+@media(prefers-reduced-transparency:reduce){.card,.panel,.product,.bottom,.pbar{background:var(--g-surface-solid);backdrop-filter:none}}
+.heroimg,.storevideo{border-radius:28px;box-shadow:var(--g-shadow)}
+.btn,.chip,.pchip{min-height:48px;border-radius:16px}.btn-wa{background:linear-gradient(135deg,#0b6b3a,#084c29);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g-teal);outline-offset:3px}
+::selection{background:var(--g-gold);color:#111827}
+.products{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+img,video{max-width:100%} .pimg{background:#fff}
+.bottom,.pbar{background:rgba(8,17,31,.88);backdrop-filter:blur(16px) saturate(1.3)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.strip{font-size:18px}h2{font-size:30px}.bottom .btn{padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="strip">الجديد كله في شلبايه</div>
