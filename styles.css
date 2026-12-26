@@ -1958,12 +1958,21 @@ a {
 }
 
 /* Compact label on very narrow screens so it stays sleek */
-@media (max-width: 390px) {
+@media (max-width: 639px) {
   .wa-fab {
-    padding: 13px;
+    right: auto;
+    left: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    justify-content: center;
   }
   .wa-fab span {
     display: none;
+  }
+  .site-footer {
+    padding-bottom: 84px;
   }
 }
 
@@ -2733,7 +2742,7 @@ iframe,
   }
 }
 @media (max-width: 639px) {
-  .opening-announcement { padding: 18px 0 22px; }
+  .opening-announcement { padding: 18px 0 84px; }
   .opening-inner { padding: 16px; border-radius: 18px; }
   .opening-heading { flex-wrap: wrap; margin-bottom: 0; }
   .opening-date { font-size: 0.83rem; padding: 6px 10px; }
