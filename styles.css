@@ -2504,6 +2504,11 @@ body {
 }
 .status-row { border-bottom-color: var(--border); }
 .cairo-clock { color: #64748b; }
+.info-icon {
+  background: #fef3c7;
+  color: #7c5300;
+  border: 1px solid rgba(184, 131, 11, 0.38);
+}
 .info-item strong { color: #64748b; }
 .info-item p,
 .info-item a { color: var(--navy-900); }
