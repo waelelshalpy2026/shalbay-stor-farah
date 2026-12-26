@@ -1957,8 +1957,8 @@ a {
   flex-shrink: 0;
 }
 
-/* Compact label on very narrow screens so it stays sleek */
-@media (max-width: 639px) {
+/* Compact touch target on mobile and tablet. */
+@media (max-width: 859px) {
   .wa-fab {
     right: auto;
     left: 14px;
@@ -2739,6 +2739,12 @@ iframe,
   }
   .opening-media {
     max-width: 248px;
+  }
+  .opening-cards { margin-left: 48px; }
+}
+@media (min-width: 860px) {
+  .opening-cards {
+    margin-right: clamp(0px, calc((1440px - 100vw) / 2 + 8px), 102px);
   }
 }
 @media (max-width: 639px) {
