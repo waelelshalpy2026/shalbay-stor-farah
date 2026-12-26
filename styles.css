@@ -2372,6 +2372,52 @@ body {
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
 }
 
+/* Accessible contrast on light surfaces for ghost buttons, live status pills, and gold accents */
+.btn-ghost-dark {
+  background: #ffffff;
+  color: var(--navy-900);
+  border-color: #cbd5e1;
+}
+.btn-ghost-dark:hover {
+  background: #f1f5f9;
+  border-color: var(--navy-700);
+  color: var(--navy-700);
+}
+.btn-ghost-dark:focus-visible {
+  outline: 2px solid var(--navy-700);
+  outline-offset: 2px;
+}
+
+.status-pill {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #6ee7b7;
+}
+.status-pill .status-dot {
+  background: #16a34a;
+}
+.status-pill.is-closed {
+  background: #fff1f2;
+  color: #9f1239;
+  border-color: #fda4af;
+}
+.status-pill.is-closed .status-dot {
+  background: #e11d48;
+}
+
+.video-copy .section-eyebrow-dark,
+.original-video-showcase .section-eyebrow-dark,
+.location-section .section-eyebrow,
+.gallery-swipe-hint {
+  color: #8a5a00;
+}
+.video-pill svg {
+  color: #8a5a00;
+}
+.chip:not(.is-active) .count {
+  color: #475569;
+}
+
 .brand-name { color: var(--navy-900); }
 .brand-sub { color: #64748b; }
 .nav-links { color: #334155; }
