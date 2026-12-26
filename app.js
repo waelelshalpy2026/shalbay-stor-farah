@@ -11,6 +11,7 @@
     openHour: 9,   // 09:00 Africa/Cairo
     closeHour: 24, // 00:00 (midnight) Africa/Cairo — open 09:00..23:59
     timeZone: 'Africa/Cairo',
+    openingDate: '2027-02-02',
   };
 
   const PRODUCTS = Array.isArray(window.SHALBAYEH_PRODUCTS) ? window.SHALBAYEH_PRODUCTS : [];
@@ -91,9 +92,17 @@
   function updateStoreStatus() {
     let hour = null;
     let minute = 0;
+    let cairoDate = null;
     let timeStr = '';
     try {
       const now = new Date();
+      const dateParts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: STORE.timeZone,
+        year: 'numeric', month: '2-digit', day: '2-digit',
+      }).formatToParts(now);
+      const dateValue = (type) => dateParts.find((p) => p.type === type)?.value;
+      const year = dateValue('year'), month = dateValue('month'), day = dateValue('day');
+      if (year && month && day) cairoDate = `${year}-${month}-${day}`;
       const parts = new Intl.DateTimeFormat('en-GB', {
         timeZone: STORE.timeZone,
         hour: '2-digit',
@@ -116,15 +125,19 @@
       timeStr = '';
     }
 
-    const isOpen = hour !== null && hour >= STORE.openHour && hour < STORE.closeHour;
+    const isUpcoming = cairoDate !== null && cairoDate < STORE.openingDate;
+    const isOpen = !isUpcoming && cairoDate !== null && hour !== null && hour >= STORE.openHour && hour < STORE.closeHour;
     const pills = document.querySelectorAll('[data-store-status]');
     pills.forEach((pill) => {
       const compact = pill.getAttribute('data-store-status') === 'compact';
-      pill.classList.toggle('is-closed', !isOpen);
+      pill.classList.toggle('is-upcoming', isUpcoming);
+      pill.classList.toggle('is-closed', !isUpcoming && !isOpen);
       const label = pill.querySelector('.status-text');
       if (!label) return;
-      if (hour === null) {
-        label.textContent = 'المواعيد: 9 صباحاً إلى منتصف الليل';
+      if (isUpcoming) {
+        label.textContent = 'الافتتاح قريبًا — 2/2/2027';
+      } else if (hour === null || cairoDate === null) {
+        label.textContent = 'المواعيد بعد الافتتاح: 9 صباحاً إلى منتصف الليل';
       } else if (isOpen) {
         label.textContent = compact ? 'مفتوح الآن' : 'مفتوح الآن · حتى 12 منتصف الليل';
       } else {
