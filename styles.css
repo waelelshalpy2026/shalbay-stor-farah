@@ -2591,13 +2591,23 @@ iframe,
   border-radius: 22px;
   padding: 24px;
   box-shadow: 0 10px 30px rgba(43, 36, 19, 0.07);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 256px;
+  grid-template-areas:
+    "heading media"
+    "cards media";
+  column-gap: 28px;
+  row-gap: 18px;
+  align-items: center;
 }
 .opening-heading {
+  grid-area: heading;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 0;
 }
 .opening-eyebrow {
   color: #7c5300;
@@ -2624,13 +2634,16 @@ iframe,
   white-space: nowrap;
 }
 .opening-cards {
+  grid-area: cards;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-self: stretch;
+  align-content: center;
 }
 .opening-card {
   margin: 0;
-  padding: 13px 16px;
+  padding: 15px 18px;
   border: 1px solid #e2e8f0;
   border-inline-start: 3px solid #b8830b;
   border-radius: 12px;
@@ -2639,6 +2652,62 @@ iframe,
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.75;
+}
+.opening-media {
+  grid-area: media;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+  width: 100%;
+  max-width: 260px;
+}
+.opening-reel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 768 / 1344;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #d9b65f;
+  background: #0b142d;
+  box-shadow: 0 12px 28px rgba(11, 20, 45, 0.16);
+}
+.opening-reel-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #0b142d;
+}
+.opening-play-overlay {
+  justify-content: flex-start;
+  padding-top: 29%;
+  gap: 8px;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(11, 20, 45, 0.10) 0%, rgba(11, 20, 45, 0.26) 52%, rgba(11, 20, 45, 0.08) 100%);
+}
+.opening-play-circle {
+  width: 60px;
+  height: 60px;
+}
+.opening-play-circle svg {
+  width: 26px;
+  height: 26px;
+}
+.opening-play-badge {
+  font-size: 0.78rem;
+  padding: 5px 12px;
+  background: rgba(11, 20, 45, 0.90);
+  border-color: rgba(246, 196, 69, 0.55);
+  white-space: nowrap;
+}
+.opening-media-caption {
+  margin: 0;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
 }
 .status-pill.is-upcoming {
   background: #fef3c7;
@@ -2650,10 +2719,23 @@ iframe,
   animation: none;
   box-shadow: none;
 }
+@media (max-width: 859px) {
+  .opening-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "heading"
+      "media"
+      "cards";
+    row-gap: 16px;
+  }
+  .opening-media {
+    max-width: 248px;
+  }
+}
 @media (max-width: 639px) {
   .opening-announcement { padding: 18px 0 22px; }
   .opening-inner { padding: 16px; border-radius: 18px; }
-  .opening-heading { flex-wrap: wrap; margin-bottom: 12px; }
+  .opening-heading { flex-wrap: wrap; margin-bottom: 0; }
   .opening-date { font-size: 0.83rem; padding: 6px 10px; }
   .opening-cards { grid-template-columns: 1fr; gap: 8px; }
   .opening-card { font-size: 0.88rem; padding: 9px 12px; line-height: 1.65; }

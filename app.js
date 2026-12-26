@@ -194,33 +194,46 @@
 
   // ---------- 3. Video Ad Overlay ----------
   function setupVideoPlayer() {
-    const video = document.getElementById('shalbayeh-ad-video');
-    const overlay = document.getElementById('reel-play-overlay');
-    if (!video || !overlay) return;
+    const pairs = [
+      ['opening-teaser-video', 'opening-play-overlay'],
+      ['shalbayeh-ad-video', 'reel-play-overlay'],
+    ];
+    const videos = pairs
+      .map(([videoId]) => document.getElementById(videoId))
+      .filter(Boolean);
 
-    overlay.addEventListener('click', () => {
-      video.muted = false;
-      const p = video.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          // If browser blocks unmuted play unexpectedly, keep native controls ready
-          overlay.classList.add('is-hidden');
+    pairs.forEach(([videoId, overlayId]) => {
+      const video = document.getElementById(videoId);
+      const overlay = document.getElementById(overlayId);
+      if (!video || !overlay) return;
+
+      overlay.addEventListener('click', () => {
+        video.muted = false;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            // If browser blocks unmuted play unexpectedly, keep native controls ready
+            overlay.classList.add('is-hidden');
+          });
+        }
+      });
+
+      video.addEventListener('play', () => {
+        overlay.classList.add('is-hidden');
+        videos.forEach((other) => {
+          if (other !== video && !other.paused) other.pause();
         });
-      }
-    });
+      });
 
-    video.addEventListener('play', () => {
-      overlay.classList.add('is-hidden');
-    });
+      video.addEventListener('pause', () => {
+        if (video.currentTime === 0 || video.ended) {
+          overlay.classList.remove('is-hidden');
+        }
+      });
 
-    video.addEventListener('pause', () => {
-      if (video.currentTime === 0 || video.ended) {
+      video.addEventListener('ended', () => {
         overlay.classList.remove('is-hidden');
-      }
-    });
-
-    video.addEventListener('ended', () => {
-      overlay.classList.remove('is-hidden');
+      });
     });
   }
 
