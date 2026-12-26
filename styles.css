@@ -2376,7 +2376,7 @@ body {
 .btn-ghost-dark {
   background: #ffffff;
   color: var(--navy-900);
-  border-color: #cbd5e1;
+  border-color: #64748b;
 }
 .btn-ghost-dark:hover {
   background: #f1f5f9;
