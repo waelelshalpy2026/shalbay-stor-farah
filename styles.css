@@ -2397,6 +2397,12 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .hero h1 { color: var(--navy-900); }
+.hero h1 .accent { color: #8a5a00; }
+.hero .eyebrow-tag {
+  color: #7c5300;
+  background: rgba(246, 196, 69, 0.14);
+  border-color: rgba(184, 131, 11, 0.38);
+}
 .hero-desc { color: #475569; }
 .hero-facts { border-top-color: var(--border); }
 .fact-value { color: var(--navy-700); }
