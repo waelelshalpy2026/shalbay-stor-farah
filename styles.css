@@ -2501,3 +2501,23 @@ iframe,
 .old-panel-media,
 .video-gallery,
 .compare-table-wrap { max-width: 100%; }
+
+/* SEO intro copy & subtle inline internal links */
+.catalog-intro {
+  margin: 8px 0 0;
+  max-width: 64ch;
+  color: #475569;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+.inline-link {
+  color: var(--navy-700);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(32, 50, 133, 0.35);
+  text-underline-offset: 4px;
+}
+.inline-link:hover {
+  color: var(--navy-900);
+  text-decoration-color: var(--gold-500);
+}

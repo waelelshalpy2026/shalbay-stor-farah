@@ -333,7 +333,7 @@
             '<span class="badge-cond ' + condClass + '">' + condLabel + '</span>' +
           '</div>' +
           '<div class="product-media">' +
-            '<img src="' + esc(p.img) + '" alt="' + esc(p.imgAvailable ? p.name : 'الصورة غير متاحة — ' + p.name) + '" loading="lazy" decoding="async" data-fallback="' + esc(p.fallback) + '">' +
+            '<img src="' + esc(p.img) + '" alt="' + esc(p.imgAvailable ? (p.name + (isRefurb ? ' مجدّد' : '') + ' — متجر شلبايه للموبايلات') : 'الصورة غير متاحة — ' + p.name) + '" loading="lazy" decoding="async" data-fallback="' + esc(p.fallback) + '">' +
           '</div>' +
           '<div class="product-body">' +
             (p.brand ? '<span class="product-brand">' + esc(p.brand) + '</span>' : '') +
