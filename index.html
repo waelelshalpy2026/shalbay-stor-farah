@@ -181,6 +181,7 @@
         <a href="#products">الأجهزة (60)</a>
         <a href="#accessories">الإكسسوارات</a>
         <a href="#location">الموقع والاتصال</a>
+        <a href="#inquiry">استفسار</a>
         <a href="#faq">أسئلة شائعة</a>
       </nav>
 
@@ -674,6 +675,45 @@
       </div>
     </section>
 
+    <!-- Website Inquiry Form (does not send automatically to customers) -->
+    <section id="inquiry" class="inquiry-section" aria-labelledby="inquiry-title">
+      <div class="container inquiry-layout">
+        <div class="inquiry-intro">
+          <p class="section-eyebrow">استفسار مباشر</p>
+          <h2 id="inquiry-title" class="section-title">ابعت استفسارك لمتجر شلبايه</h2>
+          <p>اكتب بيانات التواصل وسؤالك، وسنراجعه ونرد عليك من خلال القناة المناسبة. النموذج لا يرسل رسائل تلقائياً للعميل.</p>
+          <p class="inquiry-privacy-note"><strong>تنبيه مهم:</strong> لا تكتب أرقام البطاقات أو الحسابات البنكية أو كلمات المرور أو أي بيانات مالية.</p>
+        </div>
+
+        <form id="inquiry-form" class="inquiry-form" novalidate>
+          <div class="form-field">
+            <label for="inquiry-name">الاسم <span aria-hidden="true">*</span></label>
+            <input id="inquiry-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="inquiry-name-error">
+            <p id="inquiry-name-error" class="form-error" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="inquiry-contact">رقم الهاتف أو وسيلة التواصل <span aria-hidden="true">*</span></label>
+            <input id="inquiry-contact" name="contact" type="text" autocomplete="tel" maxlength="120" required aria-describedby="inquiry-contact-error">
+            <p id="inquiry-contact-error" class="form-error" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="inquiry-message">الاستفسار أو الرسالة <span aria-hidden="true">*</span></label>
+            <textarea id="inquiry-message" name="message" maxlength="1200" required aria-describedby="inquiry-message-hint inquiry-message-error"></textarea>
+            <div id="inquiry-message-hint" class="field-hint">حتى 1200 حرف — لا ترسل بيانات مالية أو كلمات مرور.</div>
+            <p id="inquiry-message-error" class="form-error" role="alert"></p>
+          </div>
+          <!-- Honeypot: should stay empty; it is hidden from regular visitors. -->
+          <div class="inquiry-trap" aria-hidden="true">
+            <label for="inquiry-website">اترك هذا الحقل فارغاً</label>
+            <input id="inquiry-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAHDeAzQXBVZI-bYU" data-action="inquiry" data-callback="onInquiryTurnstileSuccess" data-expired-callback="onInquiryTurnstileExpired" data-error-callback="onInquiryTurnstileError"></div>
+          <button id="inquiry-submit" class="btn btn-gold inquiry-submit" type="submit" disabled>إرسال الاستفسار</button>
+          <p id="inquiry-status" class="inquiry-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- FAQ -->
     <section id="faq" class="faq-section">
       <div class="container">
@@ -788,5 +828,6 @@
 
   <script src="products.js"></script>
   <script src="app.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

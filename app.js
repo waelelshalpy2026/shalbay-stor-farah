@@ -739,6 +739,138 @@
     refresh();
   }
 
+  // ---------- 7. Website Inquiry Form ----------
+  // Replace only this visible constant when the Worker URL is ready.
+  const INQUIRY_ENDPOINT = 'https://shalbayeh-inquiry-gateway.single-albacore.workers.dev/';
+  const INQUIRY_LIMITS = { name: 80, contact: 120, message: 1200 };
+  const INQUIRY_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const INQUIRY_PHONE_RE = /^[+()0-9 .-]{7,24}$/;
+  let inquiryTurnstileToken = '';
+
+  function setInquiryTurnstileToken(token) {
+    inquiryTurnstileToken = typeof token === 'string' ? token : '';
+    const submitBtn = document.getElementById('inquiry-submit');
+    if (submitBtn) submitBtn.disabled = !inquiryTurnstileToken;
+    if (inquiryTurnstileToken) {
+      const statusEl = document.getElementById('inquiry-status');
+      if (statusEl && (statusEl.classList.contains('is-error') || statusEl.textContent === 'أكمل التحقق الأمني لإتاحة الإرسال.')) {
+        statusEl.textContent = '';
+        statusEl.className = 'inquiry-status';
+      }
+    }
+  }
+
+  window.onInquiryTurnstileSuccess = setInquiryTurnstileToken;
+  window.onInquiryTurnstileExpired = () => setInquiryTurnstileToken('');
+  window.onInquiryTurnstileError = () => setInquiryTurnstileToken('');
+
+  function normalizeContactDigits(value) {
+    return String(value || '')
+      .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0));
+  }
+
+  function setupInquiryForm() {
+    const form = document.getElementById('inquiry-form');
+    if (!form) return;
+    const submitBtn = document.getElementById('inquiry-submit');
+    const statusEl = document.getElementById('inquiry-status');
+    const fields = ['name', 'contact', 'message'].map((name) => form.elements[name]);
+    if (submitBtn) submitBtn.disabled = !inquiryTurnstileToken;
+
+    const setStatus = (message, kind) => {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.className = 'inquiry-status' + (kind ? ' is-' + kind : '');
+    };
+    if (!inquiryTurnstileToken) setStatus('أكمل التحقق الأمني لإتاحة الإرسال.', '');
+    const validate = () => {
+      let valid = true;
+      fields.forEach((field) => {
+        const fieldName = field.name;
+        const error = document.getElementById('inquiry-' + fieldName + '-error');
+        const value = fieldName === 'contact'
+          ? normalizeContactDigits(field.value).trim()
+          : String(field.value || '').trim();
+        let message = '';
+        if (!value) message = 'هذا الحقل مطلوب.';
+        else if (value.length > INQUIRY_LIMITS[fieldName]) message = 'النص أطول من الحد المسموح.';
+        else if (fieldName === 'contact' && !INQUIRY_EMAIL_RE.test(value) && !INQUIRY_PHONE_RE.test(value)) {
+          message = 'أدخل بريداً إلكترونياً صحيحاً أو رقم هاتف من 7 إلى 24 خانة.';
+        }
+        field.classList.toggle('is-invalid', Boolean(message));
+        field.setAttribute('aria-invalid', message ? 'true' : 'false');
+        if (error) error.textContent = message;
+        if (message) valid = false;
+      });
+      return valid;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      setStatus('', '');
+      if (!validate()) {
+        setStatus('راجع الحقول المعلّمة ثم حاول مرة أخرى.', 'error');
+        return;
+      }
+      if (form.elements.website.value.trim()) {
+        setStatus('تعذر إرسال الاستفسار.', 'error');
+        return;
+      }
+      if (!inquiryTurnstileToken) {
+        if (submitBtn) submitBtn.disabled = true;
+        setStatus('أكمل التحقق الأمني أولاً ثم حاول مرة أخرى.', 'error');
+        return;
+      }
+      if (INQUIRY_ENDPOINT === 'REPLACE_INQUIRY_ENDPOINT') {
+        setStatus('النموذج جاهز، لكن رابط الاستقبال لم يُضبط بعد.', 'error');
+        return;
+      }
+
+      const payload = {
+        name: form.elements.name.value.trim(),
+        contact: normalizeContactDigits(form.elements.contact.value).trim(),
+        message: form.elements.message.value.trim(),
+        token: inquiryTurnstileToken,
+      };
+      submitBtn.disabled = true;
+      setStatus('جارٍ إرسال الاستفسار...', '');
+      try {
+        const response = await fetch(INQUIRY_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (_) {
+          result = null;
+        }
+        if (!response.ok || !result || result.ok !== true || result.status !== 'queued_for_owner_review') {
+          if (result && result.status === 'not_recorded') {
+            setStatus('لم يتم تسجيل الاستفسار. لم تُمسح الحقول؛ حاول مرة أخرى.', 'error');
+            return;
+          }
+          throw new Error('Inquiry was not queued for owner review.');
+        }
+        form.reset();
+        fields.forEach((field) => {
+          field.classList.remove('is-invalid');
+          field.setAttribute('aria-invalid', 'false');
+        });
+        setStatus('تم استلام استفسارك بنجاح. سنراجعه ونتواصل معك.', 'success');
+      } catch (_) {
+        setStatus('تعذر إرسال الاستفسار حالياً. حاول مرة أخرى لاحقاً.', 'error');
+      } finally {
+        inquiryTurnstileToken = '';
+        if (window.turnstile) window.turnstile.reset();
+        submitBtn.disabled = false;
+        if (!inquiryTurnstileToken) submitBtn.disabled = true;
+      }
+    });
+  }
+
   // ---------- Init ----------
   document.addEventListener('DOMContentLoaded', () => {
     updateStoreStatus();
@@ -748,6 +880,7 @@
     setupCatalogEvents();
     setupCompareEvents();
     setupAccessoriesBuilder();
+    setupInquiryForm();
     renderProducts();
     updateCompareBar();
   });

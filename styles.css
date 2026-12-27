@@ -1587,6 +1587,83 @@ a {
   margin-bottom: 4px;
 }
 
+/* ---------- Website Inquiry Form ---------- */
+.inquiry-section {
+  background: #eef3fb;
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+}
+.inquiry-layout {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .inquiry-layout {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 44px;
+  }
+}
+.inquiry-intro > p:not(.section-eyebrow) {
+  color: var(--ink-secondary);
+  max-width: 52ch;
+  margin: 12px 0 0;
+}
+.inquiry-privacy-note {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f !important;
+  font-size: 0.88rem;
+}
+.inquiry-form {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.form-field label {
+  color: var(--ink-secondary);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+.form-field label span { color: #b91c1c; }
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+.form-field textarea { min-height: 120px; resize: vertical; }
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  box-shadow: 0 0 0 3px rgba(32, 50, 133, 0.1);
+}
+.form-field input.is-invalid,
+.form-field textarea.is-invalid { border-color: #b91c1c; }
+.field-hint { color: var(--ink-muted); font-size: 0.77rem; }
+.form-error { min-height: 1.3em; margin: 0; color: #b91c1c; font-size: 0.78rem; }
+.inquiry-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.inquiry-submit { width: 100%; }
+.inquiry-submit:disabled { cursor: wait; opacity: 0.65; }
+.inquiry-status { min-height: 1.5em; margin: 12px 0 0; font-size: 0.86rem; font-weight: 700; }
+.inquiry-status.is-success { color: #047857; }
+.inquiry-status.is-error { color: #b91c1c; }
+
 /* ---------- Location & Hours Section ---------- */
 .location-section {
   background:
