@@ -176,16 +176,20 @@
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="التنقل الرئيسي">
-        <a href="#video">الإعلان</a>
+      <nav id="main-navigation" class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#categories">الأقسام</a>
         <a href="#products">الأجهزة (60)</a>
         <a href="#accessories">الإكسسوارات</a>
+        <a href="#video">الفيديوهات</a>
         <a href="#location">الموقع والاتصال</a>
         <a href="#inquiry">استفسار</a>
         <a href="#faq">أسئلة شائعة</a>
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
         <span class="status-pill header-status-desktop" data-store-status="compact" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
           <span class="status-text">جارٍ التحقق...</span>
@@ -207,10 +211,208 @@
   </header>
 
   <main id="top">
+    <!-- Customer homepage hero; original banner remains below the device catalog. -->
+    <section class="sh-home" aria-labelledby="sh-home-title">
+      <div class="sh-home-hero">
+        <div class="sh-home-copy">
+          <span class="sh-home-eyebrow"><i class="sh-home-dot" aria-hidden="true"></i> الافتتاح الثلاثاء 2 فبراير 2027</span>
+          <h1 id="sh-home-title">أهلاً بيك في<br><span>شلبايه للموبايلات</span></h1>
+          <p>متجر للموبايلات والإكسسوارات في كفر الشيخ، بجوار الاستاد الرياضي. مستنيين زيارتكم قريب.</p>
+          <div class="sh-home-actions">
+            <a class="sh-home-btn sh-home-btn-primary" href="https://wa.me/201015470517" target="_blank" rel="noopener">اسألنا على واتساب ↗</a>
+            <a class="sh-home-btn sh-home-btn-ghost" href="#location">⌖ اعرف مكاننا</a>
+          </div>
+          <div class="sh-home-note">مواعيد العمل بعد الافتتاح: يومياً من 9 صباحاً إلى 12 منتصف الليل · بتوقيت القاهرة</div>
+        </div>
+        <div class="sh-home-visual" aria-label="صورة هاتف للزينة">
+          <div class="sh-home-visual-bg" aria-hidden="true"></div>
+          <div class="sh-home-device"><div class="sh-home-camera" aria-hidden="true"></div><img src="assets/hero.webp" alt="أجهزة موبايلات وتابلت للاستفسار في متجر شلبايه" width="1536" height="1024" fetchpriority="high"></div>
+          <div class="sh-home-float"><strong>جنب الاستاد الرياضي</strong>شارع الاستاد · كفر الشيخ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer homepage facts and categories; all links land on existing functional sections. -->
+    <section class="sh-home" aria-label="معلومات المتجر وأقسامه">
+      <div class="sh-home-facts">
+        <a class="sh-home-fact" href="#opening-title"><span class="sh-home-fact-icon" aria-hidden="true">◷</span><span><strong>قريباً في كفر الشيخ</strong><small>الافتتاح 2 فبراير 2027</small></span></a>
+        <a class="sh-home-fact" href="#location"><span class="sh-home-fact-icon" aria-hidden="true">⌖</span><span><strong>بجوار الاستاد الرياضي</strong><small>شارع الاستاد · كفر الشيخ</small></span></a>
+        <a class="sh-home-fact" href="tel:+201015470517"><span class="sh-home-fact-icon" aria-hidden="true">☎</span><span><strong>01015470517</strong><small>اتصال أو واتساب</small></span></a>
+      </div>
+      <section id="categories" class="sh-home-section" aria-labelledby="sh-home-categories-title">
+        <div class="sh-home-section-head"><span class="sh-home-kicker">تعرّف على متجرنا</span><h2 id="sh-home-categories-title">كل اللي يخص موبايلك</h2><p>أقسام المتجر — اسألنا عن المتاح عند التواصل.</p></div>
+        <div class="sh-home-tiles">
+          <a class="sh-home-tile" href="#products"><span class="sh-home-tile-icon" aria-hidden="true">▣</span><h3>موبايلات</h3><p>تصفّح الكتالوج واسأل عن التفاصيل والتوفر مباشرة.</p></a>
+          <a class="sh-home-tile" href="#products"><span class="sh-home-tile-icon" aria-hidden="true">▤</span><h3>تابلت</h3><p>انتقل إلى الكتالوج واسأل عن الأجهزة اللوحية المتاحة.</p></a>
+          <a class="sh-home-tile" href="#accessories"><span class="sh-home-tile-icon" aria-hidden="true">◇</span><h3>إكسسوارات</h3><p>اسألنا عن إكسسوار يناسب جهازك أو عن طلب خاص.</p></a>
+        </div>
+      </section>
+    </section>
+
+    <!-- Upgraded Catalog Section -->
+    <section id="products" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">تشكيلة شلبايه</p>
+            <h2 class="section-title">أحدث 60 موبايل وتابلت — آيفون وجالاكسي وأندرويد</h2>
+            <p class="catalog-intro">تصفّح موبايلات آبل آيفون، وسامسونج جالاكسي، وأجهزة شاومي وهونر وأوبو وريلمي وفيفو وهواوي وإنفينيكس وتكنو، وتابلت سامسونج وآبل وهونر ولينوفو، المتاحة للاستفسار في كفر الشيخ.</p>
+          </div>
+          <p class="price-disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>الأسعار استرشادية من مصادر مصرية بتاريخ 23 ديسمبر 2026، وتأكيد السعر النهائي والتوفر يكون مباشرة عبر واتساب.</span>
+          </p>
+        </div>
+
+        <!-- Search, Sort, Category, Condition & Budget Controls -->
+        <div class="controls-panel" role="region" aria-label="أدوات البحث والتصفية والفرز">
+          <div class="controls-top">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <label class="sr-only" for="catalog-search">ابحث باسم الجهاز</label>
+              <input id="catalog-search" class="search-input" type="search" autocomplete="off" placeholder="ابحث باسم الجهاز أو الماركة (مثال: iPhone، Samsung، مجدد، 5G...)">
+              <button type="button" id="search-clear" class="search-clear" aria-label="مسح البحث">×</button>
+            </div>
+
+            <div>
+              <label class="sr-only" for="sort-select">ترتيب النتائج</label>
+              <select id="sort-select" class="sort-select" aria-label="ترتيب النتائج حسب السعر أو الاسم">
+                <option value="default">الترتيب الافتراضي</option>
+                <option value="price-asc">الأرخص أولاً</option>
+                <option value="price-desc">الأغلى أولاً</option>
+                <option value="name-asc">الاسم (A – Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="chip-group" role="group" aria-label="التصنيف">
+              <button type="button" class="chip is-active" data-cat-btn="all" aria-pressed="true">الكل <span class="count">60</span></button>
+              <button type="button" class="chip" data-cat-btn="iphone" aria-pressed="false">آيفون <span class="count">16</span></button>
+              <button type="button" class="chip" data-cat-btn="galaxy" aria-pressed="false">جالاكسي <span class="count">16</span></button>
+              <button type="button" class="chip" data-cat-btn="other" aria-pressed="false">موبايلات أخرى <span class="count">16</span></button>
+              <button type="button" class="chip" data-cat-btn="tablet" aria-pressed="false">تابلت <span class="count">12</span></button>
+            </div>
+
+            <div class="cond-group" role="group" aria-label="حالة الجهاز">
+              <button type="button" class="cond-btn is-active" data-cond="all" aria-pressed="true">الكل (<span class="cond-count tabular">60</span>)</button>
+              <button type="button" class="cond-btn" data-cond="new" aria-pressed="false">جديد مؤكد (<span class="cond-count tabular">0</span>)</button>
+              <button type="button" class="cond-btn" data-cond="unknown" aria-pressed="false">الحالة تُؤكَّد (<span class="cond-count tabular">58</span>)</button>
+              <button type="button" class="cond-btn" data-cond="refurbished" aria-pressed="false">مجدّد (<span class="cond-count tabular">2</span>)</button>
+            </div>
+          </div>
+
+          <div class="budget-bar">
+            <span class="budget-label">الميزانية:</span>
+            <div class="chip-group" role="group" aria-label="تصفية حسب الميزانية">
+              <button type="button" class="chip chip-budget is-active" data-budget="all" aria-pressed="true">كل الأسعار <span class="count">60</span></button>
+              <button type="button" class="chip chip-budget" data-budget="u10" aria-pressed="false">حتى 10,000 ج <span class="count">10</span></button>
+              <button type="button" class="chip chip-budget" data-budget="10_20" aria-pressed="false">10 – 20 ألف <span class="count">8</span></button>
+              <button type="button" class="chip chip-budget" data-budget="20_40" aria-pressed="false">20 – 40 ألف <span class="count">12</span></button>
+              <button type="button" class="chip chip-budget" data-budget="40_70" aria-pressed="false">40 – 70 ألف <span class="count">17</span></button>
+              <button type="button" class="chip chip-budget" data-budget="o70" aria-pressed="false">فوق 70 ألف <span class="count">13</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <div>يعرض <strong id="result-count">60</strong> من أصل <strong>60</strong> جهاز وتابلت</div>
+          <div class="results-meta">
+            <span class="compare-hint">اضغط «قارن» على أي جهازين لمقارنتهما جنباً إلى جنب</span>
+            <button type="button" id="reset-filters" class="reset-btn">إعادة ضبط الفلاتر</button>
+          </div>
+        </div>
+
+        <!-- Products Grid (Populated from products.js) -->
+        <div id="products-grid" class="products-grid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state">
+          <h3>مفيش جهاز مطابق للبحث ده</h3>
+          <p>جرّب تعدّل كلمة البحث أو الفلاتر، أو اسألنا مباشرة على واتساب وهنرد عليك بالتوفر والسعر.</p>
+          <div class="empty-actions">
+            <button type="button" id="empty-reset" class="btn btn-outline-light">اعرض كل الأجهزة</button>
+            <a id="empty-wa-link" class="btn btn-wa" href="https://wa.me/201015470517" target="_blank" rel="noopener">اسأل عن الجهاز على واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Original shop banner -->
     <section class="original-banner" aria-label="بانر متجر شلبايه">
       <div class="container">
         <img src="assets/store-top-banner.jpg" alt="متجر شلبايه للموبايلات والإكسسوارات، بجوار الاستاد الرياضي بكفر الشيخ، يومياً من 9 صباحاً حتى 12 منتصف الليل" width="960" height="540" fetchpriority="high" decoding="async">
+      </div>
+    </section>
+
+    <!-- Accessories & Custom Availability Section (No invented prices/offers) -->
+    <section id="accessories" class="accessories-section">
+      <div class="container acc-grid">
+        <div>
+          <p class="section-eyebrow">الإكسسوارات والطلبات الخاصة</p>
+          <h2 class="section-title">إكسسوارات الموبايل وطلب أي جهاز في كفر الشيخ</h2>
+          <p style="color:var(--ink-secondary);margin:10px 0 0;max-width:52ch;">
+            اختار الحاجة اللي بتسأل عنها واكتب موديل جهازك، وهنجهّزلك رسالة واتساب جاهزة نرد عليك فيها بالتوفر والسعر الحالي داخل متجر شلبايه للموبايلات.
+          </p>
+
+          <div class="acc-chips" role="group" aria-label="أنواع الإكسسوارات والاستفسارات">
+            <button type="button" class="acc-chip is-active" data-acc-chip="جراب / كفر" aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="10" cy="6" r="1"/></svg>
+              <span>جرابات وكفرات</span>
+              <small>اسأل حسب موديلك</small>
+            </button>
+            <button type="button" class="acc-chip" data-acc-chip="إسكرينة حماية للشاشة" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>إسكرينات حماية</span>
+              <small>للشاشة أو الكاميرا</small>
+            </button>
+            <button type="button" class="acc-chip" data-acc-chip="شاحن أو كابل" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>شواحن وكابلات</span>
+              <small>اسأل عن التوافق</small>
+            </button>
+            <button type="button" class="acc-chip" data-acc-chip="سماعة / إيربودز" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+              <span>سماعات وإيربودز</span>
+              <small>اسأل عن المتوفر</small>
+            </button>
+            <button type="button" class="acc-chip" data-acc-chip="باور بانك" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><path d="M10 10l-2 2h3l-2 2"/></svg>
+              <span>باور بانك</span>
+              <small>اسأل عن السعة والسعر</small>
+            </button>
+            <button type="button" class="acc-chip" data-acc-chip="جهاز غير موجود بالكتالوج" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>جهاز غير معروض</span>
+              <small>اسأل عن توفره</small>
+            </button>
+          </div>
+
+          <p class="acc-honesty-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>التوفر والأسعار الحالية للإكسسوارات والأجهزة غير المعروضة تُؤكّد مباشرة عبر واتساب.</span>
+          </p>
+        </div>
+
+        <div class="inquiry-card">
+          <h3>جهّز رسالتك وابعت واتساب</h3>
+          <div class="field">
+            <label for="acc-model">موديل الجهاز (اختياري)</label>
+            <input id="acc-model" type="text" placeholder="مثال: iPhone 17 Pro أو Galaxy A56">
+          </div>
+          <div class="field">
+            <label for="acc-note">ملاحظات أو لون مفضّل (اختياري)</label>
+            <textarea id="acc-note" placeholder="اكتب أي تفاصيل تحب تسأل عنها..."></textarea>
+          </div>
+          <div class="wa-preview">
+            <strong>معاينة رسالة واتساب:</strong>
+            <span id="acc-preview-text"></span>
+          </div>
+          <a id="acc-wa-btn" class="btn btn-wa" style="width:100%;" href="https://wa.me/201015470517" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+            <span>ابعت الاستفسار على واتساب</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -244,6 +446,136 @@
             </button>
           </div>
           <p class="opening-media-caption">اضغط لتشغيل فيديو الافتتاح بالصوت</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restored Original Storefront Panel (White background; additive only) -->
+    <section id="old-panel" class="old-panel-section" aria-labelledby="old-panel-title">
+      <div class="container">
+        <div class="old-panel-head">
+          <p class="section-eyebrow">من اللوحة القديمة للموقع</p>
+          <h2 id="old-panel-title" class="section-title">شلبايه جنب الاستاد — واجهة المحل الأصلية</h2>
+          <p class="old-panel-intro">صورة وفيديو واجهة المحل الأصليان المسترجَعان مباشرة من اللوحة القديمة للموقع (رفع 23 ديسمبر 2026) بجودتهما الأصلية.</p>
+        </div>
+
+        <div class="old-panel-grid">
+          <article class="old-panel-card">
+            <div class="old-panel-media">
+              <img src="assets/old-storefront-photo.jpg" alt="صورة واجهة متجر شلبايه للموبايلات الأصلية من اللوحة القديمة في شارع الاستاد بكفر الشيخ" width="1312" height="1632" loading="lazy" decoding="async">
+            </div>
+            <div class="old-panel-caption">
+              <h3>صورة واجهة المحل الأصلية</h3>
+              <span class="old-panel-badge">الأصلية · 1312×1632</span>
+            </div>
+          </article>
+
+          <article class="old-panel-card">
+            <div class="old-panel-media">
+              <video id="old-storefront-video" controls playsinline preload="none" poster="assets/store-front.webp" aria-label="فيديو واجهة متجر شلبايه للموبايلات الأصلي من اللوحة القديمة">
+                <source src="assets/old-storefront-video.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+              </video>
+            </div>
+            <div class="old-panel-caption">
+              <h3>فيديو واجهة المحل الأصلي</h3>
+              <span class="old-panel-badge">30 ثانية · بالصوت</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Original Friday post -->
+    <section class="friday-section" aria-labelledby="friday-title">
+      <div class="container friday-layout">
+        <div class="friday-copy">
+          <p class="section-eyebrow">من منشورات شلبايه</p>
+          <h2 id="friday-title" class="section-title">جمعة مباركة</h2>
+          <p>من متجر شلبايه للموبايلات، بنرحب بيكم في كفر الشيخ، بجوار الاستاد الرياضي.</p>
+          <a class="btn btn-gold" href="#location">زورونا في المحل</a>
+        </div>
+        <img src="assets/friday-post.webp" alt="منشور جمعة مباركة الأصلي من متجر شلبايه للموبايلات بكفر الشيخ" loading="lazy" decoding="async" width="900" height="900">
+      </div>
+    </section>
+
+    <!-- Video showcase: current ad and original clips -->
+    <section id="video" class="video-section">
+      <div class="container video-layout">
+        <div class="reel-frame">
+          <video id="shalbayeh-ad-video" controls playsinline preload="none" poster="assets/ad-poster.webp" aria-label="إعلان متجر شلبايه للموبايلات الجديد بالصوت">
+            <source src="assets/shalbayeh-ad-v3-vo.mp4" type="video/mp4">
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <button type="button" class="reel-play-overlay" id="reel-play-overlay" aria-label="تشغيل الإعلان بالصوت">
+            <span class="reel-play-circle">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span class="reel-play-badge">شغّل الإعلان بالصوت · 24 ثانية</span>
+          </button>
+        </div>
+
+        <div class="video-copy">
+          <span class="section-eyebrow-dark">إعلان متجر شلبايه الجديد</span>
+          <h2>مش محتاج تلف كتير — الجديد كله وصل!</h2>
+          <p>
+            اتفرج على الفيديو الإعلاني الجديد لمتجر شلبايه للموبايلات بالصوت، وتابع قناتنا الرسمية على يوتيوب أول بأول لكل جديد في عالم الآيفون والجالاكسي والأندرويد والتابلت.
+          </p>
+
+          <div class="video-highlights">
+            <span class="video-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>بجوار الاستاد الرياضي — كفر الشيخ</span>
+            </span>
+            <span class="video-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>بعد الافتتاح يومياً 9 صباحاً – 12 منتصف الليل</span>
+            </span>
+          </div>
+
+          <div class="video-actions">
+            <a class="btn btn-yt" href="https://www.youtube.com/@shalbayeh" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              <span>تابعنا على يوتيوب <span class="ltr">@shalbayeh</span></span>
+            </a>
+            <a class="btn btn-ghost-dark" href="#products">تصفّح الكتالوج</a>
+          </div>
+
+          <p class="yt-handle-note">
+            القناة الرسمية: <a href="https://www.youtube.com/@shalbayeh" target="_blank" rel="noopener" class="ltr">youtube.com/@shalbayeh</a>
+          </p>
+        </div>
+      </div>
+      <div class="container original-video-showcase">
+        <p class="section-eyebrow-dark">من فيديوهات شلبايه</p>
+        <h3>الفيديوهات الأصلية</h3>
+        <p class="video-gallery-intro">اتفرج على فيديوهات المتجر اللي كنت بتشوفها على الموقع.</p>
+        <p class="gallery-swipe-hint">اسحب للجانب لمشاهدة باقي الفيديوهات</p>
+        <div class="video-gallery" role="region" tabindex="0" aria-label="فيديوهات شلبايه الأصلية">
+          <article class="video-tile">
+            <video controls playsinline preload="none" poster="assets/video-1-jadeed-kolloh-wasal-poster.jpg" aria-label="الجديد كله وصل"><source src="assets/shalbayeh-store-video.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
+            <h4>الجديد كله وصل</h4>
+          </article>
+          <article class="video-tile">
+            <video controls playsinline preload="none" poster="assets/video-2-mesh-mehtaga-tel-poster.jpg" aria-label="مش محتاج تلف كتير"><source src="assets/shalbayeh-store-video-2.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
+            <h4>مش محتاج تلف كتير</h4>
+          </article>
+          <article class="video-tile">
+            <video controls playsinline preload="none" poster="assets/video-3-mestanyeenak-kafr-el-sheikh-poster.jpg" aria-label="مستنيينك في كفر الشيخ"><source src="assets/shalbayeh-store-video-3.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
+            <h4>مستنيينك في كفر الشيخ</h4>
+          </article>
+        </div>
+        <h3 class="saved-ad-heading">نسخ إعلانية أخرى</h3>
+        <p class="gallery-swipe-hint">اسحب للجانب لمشاهدة النسخة الأخرى</p>
+        <div class="video-gallery saved-ad-gallery" role="region" tabindex="0" aria-label="نسخ إعلانية سابقة لمتجر شلبايه">
+          <article class="video-tile">
+            <video controls playsinline preload="none" poster="assets/shalbayeh-ad-v1-poster.webp" aria-label="الإعلان نسخة 1"><source src="assets/shalbayeh-ad-v1.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
+            <h4>الإعلان · النسخة الأولى</h4>
+          </article>
+          <article class="video-tile">
+            <video controls playsinline preload="none" poster="assets/shalbayeh-ad-v2-poster.webp" aria-label="الإعلان نسخة 2"><source src="assets/shalbayeh-ad-v2.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
+            <h4>الإعلان · النسخة الثانية</h4>
+          </article>
         </div>
       </div>
     </section>
@@ -385,296 +717,15 @@
       </div>
     </section>
 
-    <!-- Restored Original Storefront Panel (White background; additive only) -->
-    <section id="old-panel" class="old-panel-section" aria-labelledby="old-panel-title">
-      <div class="container">
-        <div class="old-panel-head">
-          <p class="section-eyebrow">من اللوحة القديمة للموقع</p>
-          <h2 id="old-panel-title" class="section-title">شلبايه جنب الاستاد — واجهة المحل الأصلية</h2>
-          <p class="old-panel-intro">صورة وفيديو واجهة المحل الأصليان المسترجَعان مباشرة من اللوحة القديمة للموقع (رفع 23 ديسمبر 2026) بجودتهما الأصلية.</p>
+    <section class="sh-home" aria-label="تفاصيل الزيارة والتواصل">
+      <section class="sh-home-visit" aria-labelledby="sh-home-visit-title">
+        <div><span class="sh-home-kicker">زورونا قريباً</span><h2 id="sh-home-visit-title">مكاننا في كفر الشيخ</h2><p>بجوار الاستاد الرياضي، شارع الاستاد. يسعدنا تواصلكم قبل الزيارة.</p>
+          <div class="sh-home-visit-meta"><div class="sh-home-meta"><small>الافتتاح</small><strong>الثلاثاء 2 فبراير 2027</strong></div><div class="sh-home-meta"><small>مواعيد العمل بعد الافتتاح</small><strong>يومياً · 9 ص – 12 منتصف الليل</strong></div></div>
         </div>
-
-        <div class="old-panel-grid">
-          <article class="old-panel-card">
-            <div class="old-panel-media">
-              <img src="assets/old-storefront-photo.jpg" alt="صورة واجهة متجر شلبايه للموبايلات الأصلية من اللوحة القديمة في شارع الاستاد بكفر الشيخ" width="1312" height="1632" loading="lazy" decoding="async">
-            </div>
-            <div class="old-panel-caption">
-              <h3>صورة واجهة المحل الأصلية</h3>
-              <span class="old-panel-badge">الأصلية · 1312×1632</span>
-            </div>
-          </article>
-
-          <article class="old-panel-card">
-            <div class="old-panel-media">
-              <video id="old-storefront-video" controls playsinline preload="none" poster="assets/store-front.webp" aria-label="فيديو واجهة متجر شلبايه للموبايلات الأصلي من اللوحة القديمة">
-                <source src="assets/old-storefront-video.mp4" type="video/mp4">
-                متصفحك لا يدعم تشغيل الفيديو.
-              </video>
-            </div>
-            <div class="old-panel-caption">
-              <h3>فيديو واجهة المحل الأصلي</h3>
-              <span class="old-panel-badge">30 ثانية · بالصوت</span>
-            </div>
-          </article>
-        </div>
-      </div>
+        <a class="sh-home-map" href="#location" aria-label="انتقل إلى موقع المتجر والخريطة"><span class="sh-home-pin" aria-hidden="true"><span>⌖</span></span><span class="sh-home-map-label">شارع الاستاد · كفر الشيخ</span></a>
+      </section>
+      <div class="sh-home-callout"><div><strong>عندك سؤال؟ إحنا قريبين منك</strong><p>تواصل معنا على واتساب أو اتصل للاستفسار.</p></div><a class="sh-home-btn sh-home-btn-primary" href="https://wa.me/201015470517" target="_blank" rel="noopener">راسل شلبايه على واتساب ↗</a></div>
     </section>
-
-    <!-- Original Friday post -->
-    <section class="friday-section" aria-labelledby="friday-title">
-      <div class="container friday-layout">
-        <div class="friday-copy">
-          <p class="section-eyebrow">من منشورات شلبايه</p>
-          <h2 id="friday-title" class="section-title">جمعة مباركة</h2>
-          <p>من متجر شلبايه للموبايلات، بنرحب بيكم في كفر الشيخ، بجوار الاستاد الرياضي.</p>
-          <a class="btn btn-gold" href="#location">زورونا في المحل</a>
-        </div>
-        <img src="assets/friday-post.webp" alt="منشور جمعة مباركة الأصلي من متجر شلبايه للموبايلات بكفر الشيخ" loading="lazy" decoding="async" width="900" height="900">
-      </div>
-    </section>
-
-    <!-- Video showcase: current ad and original clips -->
-    <section id="video" class="video-section">
-      <div class="container video-layout">
-        <div class="reel-frame">
-          <video id="shalbayeh-ad-video" controls playsinline preload="none" poster="assets/ad-poster.webp" aria-label="إعلان متجر شلبايه للموبايلات الجديد بالصوت">
-            <source src="assets/shalbayeh-ad-v3-vo.mp4" type="video/mp4">
-            متصفحك لا يدعم تشغيل الفيديو.
-          </video>
-          <button type="button" class="reel-play-overlay" id="reel-play-overlay" aria-label="تشغيل الإعلان بالصوت">
-            <span class="reel-play-circle">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            </span>
-            <span class="reel-play-badge">شغّل الإعلان بالصوت · 24 ثانية</span>
-          </button>
-        </div>
-
-        <div class="video-copy">
-          <span class="section-eyebrow-dark">إعلان متجر شلبايه الجديد</span>
-          <h2>مش محتاج تلف كتير — الجديد كله وصل!</h2>
-          <p>
-            اتفرج على الفيديو الإعلاني الجديد لمتجر شلبايه للموبايلات بالصوت، وتابع قناتنا الرسمية على يوتيوب أول بأول لكل جديد في عالم الآيفون والجالاكسي والأندرويد والتابلت.
-          </p>
-
-          <div class="video-highlights">
-            <span class="video-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>بجوار الاستاد الرياضي — كفر الشيخ</span>
-            </span>
-            <span class="video-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              <span>بعد الافتتاح يومياً 9 صباحاً – 12 منتصف الليل</span>
-            </span>
-          </div>
-
-          <div class="video-actions">
-            <a class="btn btn-yt" href="https://www.youtube.com/@shalbayeh" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-              <span>تابعنا على يوتيوب <span class="ltr">@shalbayeh</span></span>
-            </a>
-            <a class="btn btn-ghost-dark" href="#products">تصفّح الكتالوج</a>
-          </div>
-
-          <p class="yt-handle-note">
-            القناة الرسمية: <a href="https://www.youtube.com/@shalbayeh" target="_blank" rel="noopener" class="ltr">youtube.com/@shalbayeh</a>
-          </p>
-        </div>
-      </div>
-      <div class="container original-video-showcase">
-        <p class="section-eyebrow-dark">من فيديوهات شلبايه</p>
-        <h3>الفيديوهات الأصلية</h3>
-        <p class="video-gallery-intro">اتفرج على فيديوهات المتجر اللي كنت بتشوفها على الموقع.</p>
-        <p class="gallery-swipe-hint">اسحب للجانب لمشاهدة باقي الفيديوهات</p>
-        <div class="video-gallery" role="region" tabindex="0" aria-label="فيديوهات شلبايه الأصلية">
-          <article class="video-tile">
-            <video controls playsinline preload="none" poster="assets/video-1-jadeed-kolloh-wasal-poster.jpg" aria-label="الجديد كله وصل"><source src="assets/shalbayeh-store-video.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
-            <h4>الجديد كله وصل</h4>
-          </article>
-          <article class="video-tile">
-            <video controls playsinline preload="none" poster="assets/video-2-mesh-mehtaga-tel-poster.jpg" aria-label="مش محتاج تلف كتير"><source src="assets/shalbayeh-store-video-2.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
-            <h4>مش محتاج تلف كتير</h4>
-          </article>
-          <article class="video-tile">
-            <video controls playsinline preload="none" poster="assets/video-3-mestanyeenak-kafr-el-sheikh-poster.jpg" aria-label="مستنيينك في كفر الشيخ"><source src="assets/shalbayeh-store-video-3.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
-            <h4>مستنيينك في كفر الشيخ</h4>
-          </article>
-        </div>
-        <h3 class="saved-ad-heading">نسخ إعلانية أخرى</h3>
-        <p class="gallery-swipe-hint">اسحب للجانب لمشاهدة النسخة الأخرى</p>
-        <div class="video-gallery saved-ad-gallery" role="region" tabindex="0" aria-label="نسخ إعلانية سابقة لمتجر شلبايه">
-          <article class="video-tile">
-            <video controls playsinline preload="none" poster="assets/shalbayeh-ad-v1-poster.webp" aria-label="الإعلان نسخة 1"><source src="assets/shalbayeh-ad-v1.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
-            <h4>الإعلان · النسخة الأولى</h4>
-          </article>
-          <article class="video-tile">
-            <video controls playsinline preload="none" poster="assets/shalbayeh-ad-v2-poster.webp" aria-label="الإعلان نسخة 2"><source src="assets/shalbayeh-ad-v2.mp4" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video>
-            <h4>الإعلان · النسخة الثانية</h4>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Upgraded Catalog Section -->
-    <section id="products" class="catalog-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-eyebrow">تشكيلة شلبايه</p>
-            <h2 class="section-title">أحدث 60 موبايل وتابلت — آيفون وجالاكسي وأندرويد</h2>
-            <p class="catalog-intro">تصفّح موبايلات آبل آيفون، وسامسونج جالاكسي، وأجهزة شاومي وهونر وأوبو وريلمي وفيفو وهواوي وإنفينيكس وتكنو، وتابلت سامسونج وآبل وهونر ولينوفو، المتاحة للاستفسار في كفر الشيخ.</p>
-          </div>
-          <p class="price-disclaimer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span>الأسعار استرشادية من مصادر مصرية بتاريخ 23 ديسمبر 2026، وتأكيد السعر النهائي والتوفر يكون مباشرة عبر واتساب.</span>
-          </p>
-        </div>
-
-        <!-- Search, Sort, Category, Condition & Budget Controls -->
-        <div class="controls-panel" role="region" aria-label="أدوات البحث والتصفية والفرز">
-          <div class="controls-top">
-            <div class="search-wrap">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <label class="sr-only" for="catalog-search">ابحث باسم الجهاز</label>
-              <input id="catalog-search" class="search-input" type="search" autocomplete="off" placeholder="ابحث باسم الجهاز أو الماركة (مثال: iPhone، Samsung، مجدد، 5G...)">
-              <button type="button" id="search-clear" class="search-clear" aria-label="مسح البحث">×</button>
-            </div>
-
-            <div>
-              <label class="sr-only" for="sort-select">ترتيب النتائج</label>
-              <select id="sort-select" class="sort-select" aria-label="ترتيب النتائج حسب السعر أو الاسم">
-                <option value="default">الترتيب الافتراضي</option>
-                <option value="price-asc">الأرخص أولاً</option>
-                <option value="price-desc">الأغلى أولاً</option>
-                <option value="name-asc">الاسم (A – Z)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="filter-row">
-            <div class="chip-group" role="group" aria-label="التصنيف">
-              <button type="button" class="chip is-active" data-cat-btn="all" aria-pressed="true">الكل <span class="count">60</span></button>
-              <button type="button" class="chip" data-cat-btn="iphone" aria-pressed="false">آيفون <span class="count">16</span></button>
-              <button type="button" class="chip" data-cat-btn="galaxy" aria-pressed="false">جالاكسي <span class="count">16</span></button>
-              <button type="button" class="chip" data-cat-btn="other" aria-pressed="false">موبايلات أخرى <span class="count">16</span></button>
-              <button type="button" class="chip" data-cat-btn="tablet" aria-pressed="false">تابلت <span class="count">12</span></button>
-            </div>
-
-            <div class="cond-group" role="group" aria-label="حالة الجهاز">
-              <button type="button" class="cond-btn is-active" data-cond="all" aria-pressed="true">الكل (<span class="cond-count tabular">60</span>)</button>
-              <button type="button" class="cond-btn" data-cond="new" aria-pressed="false">جديد مؤكد (<span class="cond-count tabular">0</span>)</button>
-              <button type="button" class="cond-btn" data-cond="unknown" aria-pressed="false">الحالة تُؤكَّد (<span class="cond-count tabular">58</span>)</button>
-              <button type="button" class="cond-btn" data-cond="refurbished" aria-pressed="false">مجدّد (<span class="cond-count tabular">2</span>)</button>
-            </div>
-          </div>
-
-          <div class="budget-bar">
-            <span class="budget-label">الميزانية:</span>
-            <div class="chip-group" role="group" aria-label="تصفية حسب الميزانية">
-              <button type="button" class="chip chip-budget is-active" data-budget="all" aria-pressed="true">كل الأسعار <span class="count">60</span></button>
-              <button type="button" class="chip chip-budget" data-budget="u10" aria-pressed="false">حتى 10,000 ج <span class="count">10</span></button>
-              <button type="button" class="chip chip-budget" data-budget="10_20" aria-pressed="false">10 – 20 ألف <span class="count">8</span></button>
-              <button type="button" class="chip chip-budget" data-budget="20_40" aria-pressed="false">20 – 40 ألف <span class="count">12</span></button>
-              <button type="button" class="chip chip-budget" data-budget="40_70" aria-pressed="false">40 – 70 ألف <span class="count">17</span></button>
-              <button type="button" class="chip chip-budget" data-budget="o70" aria-pressed="false">فوق 70 ألف <span class="count">13</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="results-bar">
-          <div>يعرض <strong id="result-count">60</strong> من أصل <strong>60</strong> جهاز وتابلت</div>
-          <div class="results-meta">
-            <span class="compare-hint">اضغط «قارن» على أي جهازين لمقارنتهما جنباً إلى جنب</span>
-            <button type="button" id="reset-filters" class="reset-btn">إعادة ضبط الفلاتر</button>
-          </div>
-        </div>
-
-        <!-- Products Grid (Populated from products.js) -->
-        <div id="products-grid" class="products-grid" aria-live="polite"></div>
-
-        <!-- Empty State -->
-        <div id="empty-state" class="empty-state">
-          <h3>مفيش جهاز مطابق للبحث ده</h3>
-          <p>جرّب تعدّل كلمة البحث أو الفلاتر، أو اسألنا مباشرة على واتساب وهنرد عليك بالتوفر والسعر.</p>
-          <div class="empty-actions">
-            <button type="button" id="empty-reset" class="btn btn-outline-light">اعرض كل الأجهزة</button>
-            <a id="empty-wa-link" class="btn btn-wa" href="https://wa.me/201015470517" target="_blank" rel="noopener">اسأل عن الجهاز على واتساب</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Accessories & Custom Availability Section (No invented prices/offers) -->
-    <section id="accessories" class="accessories-section">
-      <div class="container acc-grid">
-        <div>
-          <p class="section-eyebrow">الإكسسوارات والطلبات الخاصة</p>
-          <h2 class="section-title">إكسسوارات الموبايل وطلب أي جهاز في كفر الشيخ</h2>
-          <p style="color:var(--ink-secondary);margin:10px 0 0;max-width:52ch;">
-            اختار الحاجة اللي بتسأل عنها واكتب موديل جهازك، وهنجهّزلك رسالة واتساب جاهزة نرد عليك فيها بالتوفر والسعر الحالي داخل متجر شلبايه للموبايلات.
-          </p>
-
-          <div class="acc-chips" role="group" aria-label="أنواع الإكسسوارات والاستفسارات">
-            <button type="button" class="acc-chip is-active" data-acc-chip="جراب / كفر" aria-pressed="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="10" cy="6" r="1"/></svg>
-              <span>جرابات وكفرات</span>
-              <small>اسأل حسب موديلك</small>
-            </button>
-            <button type="button" class="acc-chip" data-acc-chip="إسكرينة حماية للشاشة" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>إسكرينات حماية</span>
-              <small>للشاشة أو الكاميرا</small>
-            </button>
-            <button type="button" class="acc-chip" data-acc-chip="شاحن أو كابل" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>شواحن وكابلات</span>
-              <small>اسأل عن التوافق</small>
-            </button>
-            <button type="button" class="acc-chip" data-acc-chip="سماعة / إيربودز" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-              <span>سماعات وإيربودز</span>
-              <small>اسأل عن المتوفر</small>
-            </button>
-            <button type="button" class="acc-chip" data-acc-chip="باور بانك" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/><path d="M10 10l-2 2h3l-2 2"/></svg>
-              <span>باور بانك</span>
-              <small>اسأل عن السعة والسعر</small>
-            </button>
-            <button type="button" class="acc-chip" data-acc-chip="جهاز غير موجود بالكتالوج" aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <span>جهاز غير معروض</span>
-              <small>اسأل عن توفره</small>
-            </button>
-          </div>
-
-          <p class="acc-honesty-note">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            <span>التوفر والأسعار الحالية للإكسسوارات والأجهزة غير المعروضة تُؤكّد مباشرة عبر واتساب.</span>
-          </p>
-        </div>
-
-        <div class="inquiry-card">
-          <h3>جهّز رسالتك وابعت واتساب</h3>
-          <div class="field">
-            <label for="acc-model">موديل الجهاز (اختياري)</label>
-            <input id="acc-model" type="text" placeholder="مثال: iPhone 17 Pro أو Galaxy A56">
-          </div>
-          <div class="field">
-            <label for="acc-note">ملاحظات أو لون مفضّل (اختياري)</label>
-            <textarea id="acc-note" placeholder="اكتب أي تفاصيل تحب تسأل عنها..."></textarea>
-          </div>
-          <div class="wa-preview">
-            <strong>معاينة رسالة واتساب:</strong>
-            <span id="acc-preview-text"></span>
-          </div>
-          <a id="acc-wa-btn" class="btn btn-wa" style="width:100%;" href="https://wa.me/201015470517" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
-            <span>ابعت الاستفسار على واتساب</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- Website Inquiry Form (does not send automatically to customers) -->
     <section id="inquiry" class="inquiry-section" aria-labelledby="inquiry-title">
       <div class="container inquiry-layout">

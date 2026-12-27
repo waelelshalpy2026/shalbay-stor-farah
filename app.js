@@ -871,8 +871,48 @@
     });
   }
 
+  // ---------- Mobile navigation ----------
+  function setupMobileNavigation() {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const nav = document.getElementById('main-navigation');
+    if (!toggle || !nav) return;
+
+    const iconPath = toggle.querySelector('svg path');
+    const setOpen = (open) => {
+      nav.classList.toggle('is-open', open);
+      toggle.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+      if (iconPath) {
+        iconPath.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16');
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !nav.contains(event.target) && !toggle.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 900) setOpen(false);
+    }, { passive: true });
+  }
+
   // ---------- Init ----------
   document.addEventListener('DOMContentLoaded', () => {
+    setupMobileNavigation();
     updateStoreStatus();
     setInterval(updateStoreStatus, 30000);
     setupCopyButtons();
