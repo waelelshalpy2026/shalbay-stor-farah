@@ -3047,3 +3047,52 @@ iframe,
     display: none;
   }
 }
+
+/* Approved new opening teaser card; manual playback and visually distinct from the old teaser. */
+.new-short-section {
+  padding: 24px 0 34px;
+  background: #f3f6fb;
+  border-top: 1px solid #dfe6f0;
+}
+.new-short-card {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dfe6f0;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(11,20,45,.08);
+  text-align: center;
+}
+.new-short-tag {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #7c5300;
+  font-size: .78rem;
+  font-weight: 800;
+}
+.new-short-card h2 { margin: 10px 0 4px; color: #0b142d; font-size: 1.35rem; }
+.new-short-card p { margin: 6px 0 14px; color: #334155; }
+.new-short-video {
+  display: block;
+  width: min(100%, 250px);
+  aspect-ratio: 768 / 1344;
+  object-fit: cover;
+  margin: 0 auto;
+  border: 2px solid #d9b65f;
+  border-radius: 18px;
+  background: #0b142d;
+}
+.new-short-card .ai-note {
+  max-width: 52ch;
+  margin: 12px auto 0;
+  color: #5b6b82;
+  font-size: .82rem;
+  line-height: 1.6;
+}
+@media (max-width: 639px) {
+  .new-short-card { padding: 16px; }
+  .new-short-video { width: min(100%, 220px); }
+}
